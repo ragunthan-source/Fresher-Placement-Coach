@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fresher Placement Coach — Any-Role Prep</title>
+<style>
+:root{
+  --bg:#000;--card:#0e0e10;--line:#242428;--ink:#f1f1ee;--mute:#8d8d96;
+  --acc:#ff9f1c;--accbg:#2a1b05;--ok:#4cc9f0;--okbg:#07232c;--bad:#ff5d6c;--badbg:#2e0d11;--inp:#18181b;
+  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html{height:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:0}
+h3{margin:0 0 6px;font-size:.98rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{color:var(--mute);margin:4px 0 12px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+small,.mu{color:var(--mute)}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover:not(:disabled){border-color:#3a3a42}
+button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input,select,textarea{background:var(--inp);border:1px solid var(--line);border-radius:6px;padding:6px 8px;box-sizing:border-box;max-width:100%}
+textarea{width:100%;min-height:110px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);padding:0;vertical-align:middle}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.35rem;line-height:1.15;color:var(--acc)}
+.stat span{color:var(--mute);font-size:.76rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:10px}
+.card.ai{border-color:var(--acc)}
+.card ul{margin:4px 0 8px;padding-left:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr 160px;gap:8px;margin:8px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+.cs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.c{border-radius:999px;padding:2px 9px;font-size:.74rem;border:1px solid var(--line);color:var(--mute);display:inline-block}
+.c.f{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.c.p{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.c.r{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.rb{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.rb i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.87rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mt{margin-top:10px}
+.big{font-size:2.4rem;font-weight:700;color:var(--acc);line-height:1}
+pre{background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap;font:12px/1.5 Consolas,monospace}
+.q{border-left:3px solid var(--acc);padding-left:10px;margin:8px 0}
+.a{border-left:3px solid var(--ok);padding-left:10px;margin:8px 0}
+a{color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+details>.card{margin-top:8px}
+label.fl{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--mute)}
+label.fl input,label.fl select,label.fl textarea{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Fresher Placement Coach</h1>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="sub" id="subbar"></div>
+  <div class="stats" id="stats"></div>
+  <div id="v"></div>
+</div>
+<script>
+// 1. UNIVERSAL SKILL LIBRARY (topics, estimated hours, subtopics)
+var SKR = [
+  "Linux|20|Files, permissions, users;Processes and systemd;Packages and updates;SSH and logs;Disk and storage;Network commands;Fix a down service",
+  "Networking|18|OSI and TCP/IP;MAC, ARP, IP;DNS and DHCP;NAT and ports;HTTP, HTTPS, TLS;ICMP, ping, traceroute",
+  "Subnetting|6|CIDR and masks;Subnetting by hand;VLSM and practice questions",
+  "Routing/Switching|14|Static routes and gateways;VLANs and trunking;STP;OSPF basics;Routing lab",
+  "Firewalls/VPN|8|ACLs and stateful rules;ufw and iptables;IPsec and WireGuard;DMZ and bastion",
+  "Packet Tracer|8|Install and basics;LAN lab;VLAN lab;Routing lab",
+  "Wireshark|5|Capture basics;DNS and TCP handshake;Filters and tcpdump",
+  "Troubleshooting|8|Layered method;Timeout vs refused;Disk and memory issues;Read logs",
+  "Bash|10|Variables and loops;Functions and arguments;Error handling;grep, sed, awk;Cron and backup script",
+  "Python|20|Syntax and types;Functions and files;JSON and requests;OOP and modules;Virtual environments and pip",
+  "Java|30|Syntax and OOP;Collections and exceptions;Streams;Maven or Gradle;Spring Boot basics;Build and test a service",
+  "C++|24|Syntax, pointers and references;STL containers and algorithms;OOP and memory basics;Templates and lambdas;Modern C++ (17/20)",
+  "JavaScript & TypeScript|24|ES6+, closures and scope;Async/await, Promises and event loop;DOM and browser APIs;TypeScript types and interfaces;Modules and tooling",
+  "HTML & CSS|14|Semantic HTML and accessibility;Flexbox and Grid;Responsive design and media queries;Forms and validation;CSS variables and animations",
+  "React / Frontend Frameworks|24|Components, props and JSX;State, hooks and effects;Routing and forms;API fetching and state management;Build a portfolio project",
+  "Node.js & REST APIs|20|HTTP methods, status codes and REST;Express/FastAPI routing and middleware;Authentication (JWT/sessions);Error handling and validation;Build a CRUD API",
+  "SQL|12|SELECT and filters;Joins;GROUP BY, HAVING and subqueries;Window functions;Indexes and query tuning",
+  "Git|5|init, commit, branch;Merge and pull requests;Resolve conflicts",
+  "Docker|10|Images and containers;Dockerfile;Volumes and networks;Compose and registry",
+  "CI/CD|10|Pipeline concepts;GitHub Actions workflow;Build and test image;Deploy and secrets",
+  "Terraform|16|Init, plan, apply;Variables and outputs;Remote state;Cloud VPC with Terraform;Modules",
+  "Kubernetes|20|Architecture and kubectl;Pods and Deployments;Services and Ingress;ConfigMaps and volumes;Debug pods",
+  "Ansible|8|Inventory and ad-hoc;Playbooks;Roles and idempotency",
+  "AWS|30|IAM;EC2 and AMIs;VPC and subnets;Security groups and NACLs;S3, EBS, EFS;RDS, ELB, Auto Scaling;Route 53 and CloudFront;CloudWatch",
+  "Azure|12|Core services;VMs and VNets;Storage and Entra IAM",
+  "GCP|12|Core services;Compute Engine and VPC;IAM and storage",
+  "Monitoring|8|Metrics and alerts;CloudWatch;Prometheus and Grafana",
+  "DSA|40|Arrays and hashing;Two pointers, sliding window;Stack and queue;Linked list;Binary search;Trees;Graphs;Intro DP",
+  "Python for DSA|10|Lists, dicts, sets, tuples;Strings and slicing;collections: deque, Counter, defaultdict;heapq and bisect;Recursion and lru_cache;Sorting with key",
+  "Java for DSA|12|Arrays and ArrayList;String and StringBuilder;HashMap and HashSet;Deque, Queue, PriorityQueue;Sorting with Comparator;Recursion and generics basics",
+  "C++ for DSA|10|vector, string and pairs;unordered_map and unordered_set;stack, queue and priority_queue;sort with custom comparator;Recursion and bit manipulation",
+  "OOPS and CS basics|6|Four pillars of OOP;SOLID basics;Design patterns overview",
+  "Operating Systems|10|Processes and threads;CPU scheduling;Memory and paging;Deadlock;Synchronization;File systems",
+  "DBMS|10|ER model and keys;Normalization;Transactions and ACID;Indexes;NoSQL basics",
+  "System design basics|10|Client, server, HTTP;Load balancing and caching;Databases and replication;Queues and async work;Design a URL shortener;Monitoring and scaling",
+  "Security basics|8|CIA triad;Authentication vs authorization;TLS and PKI;OWASP Top 10 overview;Secrets and least privilege;Hardening checklist",
+  "Web App Security|12|SQL injection and XSS;CSRF and SSRF;Broken auth and IDOR;Burp Suite basics;Secure code review",
+  "SOC & Incident Response|12|SIEM and log analysis;Alert triage;Malware and phishing indicators;MITRE ATT&CK basics;Incident response lifecycle",
+  "Linux advanced|10|LVM and RAID;SELinux and AppArmor;Performance tools;systemd units and timers;Troubleshooting scenarios",
+  "AWS advanced networking|12|Transit Gateway;VPC endpoints and PrivateLink;Site-to-Site VPN;VPC Flow Logs;Route 53 routing policies;Direct Connect basics",
+  "YAML and JSON|4|YAML syntax;JSON structure;Validate with yq and jq;Config files in practice",
+  "Statistics & Probability|14|Descriptive stats and distributions;Probability and Bayes theorem;Hypothesis testing and p-values;Confidence intervals;Correlation vs causation",
+  "Pandas & NumPy|14|NumPy arrays and vectorization;DataFrames, filtering and groupby;Merging, reshaping and missing data;Time series basics;Exploratory Data Analysis (EDA)",
+  "Data Visualization|10|Matplotlib and Seaborn;Choosing the right chart;Storytelling with data;Clean dashboards",
+  "Excel & Spreadsheets|10|Formulas (XLOOKUP, INDEX/MATCH);Pivot tables and charts;Data cleaning;Conditional formatting",
+  "Power BI / Tableau|14|Connecting data sources;Data modeling and relationships;Calculated fields / DAX basics;Interactive dashboard project",
+  "Machine Learning Basics|24|Supervised vs unsupervised learning;Linear & logistic regression;Trees, random forests & boosting;Cross-validation & metrics;Feature engineering;End-to-end ML project",
+  "Deep Learning & NLP|16|Neural networks & backprop;CNNs and transfer learning;Transformers & embeddings basics;LLM prompting & RAG concepts",
+  "Testing & QA Basics|12|SDLC, STLC and test pyramid;Writing test cases and bug reports;Boundary value & equivalence partitioning;API testing with Postman",
+  "Test Automation|16|Selenium or Playwright basics;Page Object Model;Unit testing (JUnit/PyTest/Jest);Running tests in CI",
+  "Product Thinking|12|User personas and pain points;Prioritization (RICE, MoSCoW);Writing PRDs and user stories;Wireframing basics",
+  "Product Metrics & Guesstimates|12|North Star and AARRR funnel;A/B testing basics;Guesstimates and market sizing;Root cause analysis (RCA)",
+  "Aptitude|10|Percentages and ratios;Time and work;Probability basics;Logical reasoning;Data interpretation;Verbal basics",
+  "Communication|6|Explain a project in 2 minutes;Write a clear README;Email and LinkedIn;Group discussion basics",
+  "Interview prep|10|Resume and GitHub/Portfolio;STAR stories;Mock interview"
+].join("\n");
+
+var SK = {};
+SKR.split("\n").forEach(function(l) {
+  var p = l.split("|");
+  SK[p[0]] = { h: +p[1], t: p[2].split(";") };
+});
+
+// 2. ROLE PRESETS (anyone can pick a role or define a Custom Role)
+var ROLES = {
+  sde: {
+    name: "Software Engineer (SDE / Backend / Full-Stack)",
+    desc: "DSA, CS fundamentals, backend APIs, databases, Git, and system design.",
+    langs: ["Java", "Python"],
+    dsa: true,
+    stages: [
+      ["Stage 1: Programming & Git", "Pick your primary language and version control.", ["Java", "Python", "Git", "SQL"]],
+      ["Stage 2: Data Structures & Algorithms", "Core problem-solving for coding rounds.", ["Python for DSA", "Java for DSA", "DSA"]],
+      ["Stage 3: CS Fundamentals", "Asked in almost every fresher SDE interview.", ["OOPS and CS basics", "Operating Systems", "DBMS", "Networking"]],
+      ["Stage 4: Backend & Web", "Build real projects with APIs and containers.", ["Node.js & REST APIs", "Docker", "System design basics"]],
+      ["Stage 5: Placement Skills", "Aptitude, communication, and mock interviews.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "DSA & Coding concepts", "System design & Projects"]
+  },
+  fe: {
+    name: "Frontend / UI Developer",
+    desc: "HTML/CSS, JavaScript/TypeScript, React, web performance, and coding rounds.",
+    langs: ["JavaScript"],
+    dsa: true,
+    stages: [
+      ["Stage 1: Web Foundations", "Semantic HTML, modern CSS, and Git.", ["HTML & CSS", "JavaScript & TypeScript", "Git"]],
+      ["Stage 2: Frontend Frameworks", "Components, state, routing, and API integration.", ["React / Frontend Frameworks", "Node.js & REST APIs"]],
+      ["Stage 3: Problem Solving & CS", "JavaScript coding + core CS concepts.", ["DSA", "OOPS and CS basics", "Networking"]],
+      ["Stage 4: Testing & Deployment", "Quality, security, and shipping apps.", ["Testing & QA Basics", "Security basics", "CI/CD"]],
+      ["Stage 5: Placement Skills", "Portfolio walkthrough, aptitude, and interviews.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "JavaScript & React deep-dive", "UI & Debugging scenarios"]
+  },
+  ds: {
+    name: "Data Scientist / ML Engineer",
+    desc: "Python, statistics, SQL, EDA, machine learning, deep learning, and coding.",
+    langs: ["Python"],
+    dsa: true,
+    stages: [
+      ["Stage 1: Python, SQL & Git", "Core data manipulation and coding base.", ["Python", "SQL", "Git"]],
+      ["Stage 2: Math, Stats & EDA", "Probability, hypothesis testing, and Pandas.", ["Statistics & Probability", "Pandas & NumPy", "Data Visualization"]],
+      ["Stage 3: Machine Learning & AI", "Classical ML, evaluation, and neural nets.", ["Machine Learning Basics", "Deep Learning & NLP"]],
+      ["Stage 4: Coding & Engineering", "DSA for screening rounds + serving models.", ["Python for DSA", "DSA", "Docker", "Node.js & REST APIs"]],
+      ["Stage 5: Placement Skills", "Case studies, aptitude, and project defense.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "ML & Statistics concepts", "Case study & Project deep-dive"]
+  },
+  da: {
+    name: "Data / Business Analyst",
+    desc: "SQL, Excel, Power BI/Tableau, Python EDA, statistics, and business cases.",
+    langs: ["Python"],
+    dsa: false,
+    stages: [
+      ["Stage 1: Spreadsheets & SQL", "The bread and butter of analyst interviews.", ["Excel & Spreadsheets", "SQL"]],
+      ["Stage 2: BI & Data Visualization", "Dashboards and storytelling with metrics.", ["Power BI / Tableau", "Data Visualization"]],
+      ["Stage 3: Statistics & Python", "Hypothesis testing and Pandas analysis.", ["Statistics & Probability", "Python", "Pandas & NumPy"]],
+      ["Stage 4: Business & Product Sense", "Metrics, funnels, and root cause analysis.", ["Product Metrics & Guesstimates", "Git"]],
+      ["Stage 5: Placement Skills", "Aptitude, guesstimates, and interviews.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "SQL & Data case study", "Guesstimates & Metrics"]
+  },
+  cloud: {
+    name: "Cloud / DevOps / SRE",
+    desc: "Linux, networking, cloud (AWS/Azure/GCP), Docker, Kubernetes, CI/CD, and IaC.",
+    langs: ["Python", "Java"],
+    dsa: true,
+    stages: [
+      ["Stage 1: Linux, Networking & Git", "The base that every cloud and DevOps job assumes.", ["Linux", "Networking", "Subnetting", "Bash", "Git"]],
+      ["Stage 2: Scripting & CS Basics", "Automation, SQL, and core CS concepts.", ["Python", "SQL", "YAML and JSON", "OOPS and CS basics", "Operating Systems"]],
+      ["Stage 3: Cloud Platforms", "AWS first, then Azure/GCP at awareness level.", ["AWS", "AWS advanced networking", "Azure", "GCP"]],
+      ["Stage 4: DevOps & SRE Tools", "Containers, IaC, pipelines, and observability.", ["Docker", "CI/CD", "Terraform", "Kubernetes", "Ansible", "Monitoring", "Linux advanced"]],
+      ["Stage 5: Design, Security & Placement", "Troubleshooting, security, and interviews.", ["Troubleshooting", "System design basics", "Security basics", "Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "Troubleshooting scenarios", "Cloud & DevOps architecture"]
+  },
+  sec: {
+    name: "Cybersecurity / Network Engineer",
+    desc: "Networking, Linux, firewalls, Wireshark, OWASP Top 10, and SOC triage.",
+    langs: ["Python"],
+    dsa: false,
+    stages: [
+      ["Stage 1: Networking & Linux", "Protocols, packets, and system internals.", ["Linux", "Networking", "Subnetting", "Routing/Switching", "Bash"]],
+      ["Stage 2: Network Security & Tools", "Firewalls, VPNs, and packet inspection.", ["Firewalls/VPN", "Wireshark", "Packet Tracer", "Troubleshooting"]],
+      ["Stage 3: Application & Cloud Security", "OWASP vulnerabilities and cloud IAM.", ["Security basics", "Web App Security", "SOC & Incident Response", "AWS"]],
+      ["Stage 4: Scripting & CS", "Automating checks and understanding systems.", ["Python", "SQL", "Operating Systems", "Git"]],
+      ["Stage 5: Placement Skills", "Scenarios, aptitude, and interviews.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "Security & Incident scenarios", "Networking deep-dive"]
+  },
+  qa: {
+    name: "QA / SDET (Test Automation)",
+    desc: "Test design, API testing, Selenium/Playwright, coding, CI/CD, and SQL.",
+    langs: ["Java", "Python"],
+    dsa: true,
+    stages: [
+      ["Stage 1: Programming & Git", "Core coding skills for test automation.", ["Java", "Python", "Git", "SQL"]],
+      ["Stage 2: QA & Automation", "Test cases, Postman, Selenium/Playwright.", ["Testing & QA Basics", "Test Automation", "Node.js & REST APIs"]],
+      ["Stage 3: Coding & CS", "Problem solving and CS fundamentals.", ["DSA", "OOPS and CS basics", "DBMS"]],
+      ["Stage 4: CI/CD & Containers", "Running automated suites in pipelines.", ["Docker", "CI/CD", "Linux"]],
+      ["Stage 5: Placement Skills", "Bug-hunting scenarios and interviews.", ["Aptitude", "Communication", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical", "HR", "Test design & Debugging scenarios", "Automation & Coding"]
+  },
+  pm: {
+    name: "Product Manager / Associate PM",
+    desc: "Product thinking, PRDs, metrics, A/B testing, SQL, guesstimates, and cases.",
+    langs: [],
+    dsa: false,
+    stages: [
+      ["Stage 1: Product Foundations", "User research, PRDs, and prioritization.", ["Product Thinking", "Communication"]],
+      ["Stage 2: Metrics & Analytics", "Funnels, A/B tests, and SQL basics.", ["Product Metrics & Guesstimates", "SQL", "Excel & Spreadsheets"]],
+      ["Stage 3: Tech & Design Awareness", "Speaking the language of engineers and designers.", ["System design basics", "HTML & CSS", "Node.js & REST APIs"]],
+      ["Stage 4: Placement Skills", "Product teardowns, cases, and interviews.", ["Aptitude", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Product Design & Tear-down", "Metrics & Root Cause Analysis", "Guesstimates", "HR & Behavioral"]
+  },
+  custom: {
+    name: "Custom Role (Any Role)",
+    desc: "Preparing for another role? Type it below and build or generate your own roadmap.",
+    langs: ["Python"],
+    dsa: false,
+    stages: [
+      ["Stage 1: Core Foundations", "Add your role-specific skills below or ask Claude to generate a roadmap.", ["Git", "SQL", "Communication"]],
+      ["Stage 2: Placement Readiness", "Aptitude and interview preparation.", ["Aptitude", "Interview prep"]]
+    ],
+    ivModes: ["Mixed", "Technical / Domain", "HR & Behavioral", "Scenario / Case study"]
+  }
+};
+
+var ALL_LANGS = ["Java", "Python", "C++", "JavaScript", "Go"];
+
+// 3. STATE & STORAGE
+var S = {
+  role: "sde",
+  customRole: "",
+  customStages: null,
+  langs: ["Java", "Python"],
+  prof: { name: "", br: "", cg: "", yr: "", exp: "" },
+  api: { key: "", model: "claude-sonnet-4-20250514" },
+  d: {}, x: {}, jobs: [], cur: null, resume: "",
+  ivm: "Mixed", ivn: 5, ans: "", ds: {}, log: {}, extra: [],
+  nl: 3, nd: 3, chat: [], next: null, nextPrompt: "", rsg: null,
+  ob: 0, pace: "Normal", cs: 0, op: {}, start: "",
+  dl: "Python", dprob: "", dtxt: "", code: "", askq: ""
+};
+
+try {
+  var t0 = JSON.parse(localStorage.getItem("fpc1") || "null");
+  if (t0) {
+    S = Object.assign(S, t0);
+    if (!S.api) S.api = { key: "", model: "claude-sonnet-4-20250514" };
+    if (!S.prof) S.prof = { name: "", br: "", cg: "", yr: "", exp: "" };
+    if (!Array.isArray(S.langs)) S.langs = ["Java", "Python"];
+    if (!ROLES[S.role]) S.role = "sde";
+  }
+} catch (e) {}
+
+var $ = function(i) { return document.getElementById(i); };
+var tab = 0, BUSY = "", ERR = "", OKMSG = "", SM = null, DC = null, DCO = null;
+var LIST = ["Today", "Roadmap", "Practice", "Career", "Ask Claude", "Setup"];
+var today = new Date(new Date().toDateString());
+
+function save() {
+  try { localStorage.setItem("fpc1", JSON.stringify(S)); } catch (e) {}
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function roleObj() { return ROLES[S.role] || ROLES.sde; }
+function roleName() {
+  if (S.role === "custom") return (S.customRole || "").trim() || "Custom Role";
+  return roleObj().name;
+}
+function stages() {
+  if (S.role === "custom" && Array.isArray(S.customStages) && S.customStages.length) {
+    return S.customStages;
+  }
+  return roleObj().stages;
+}
+function activeLangs() {
+  return Array.isArray(S.langs) ? S.langs.filter(Boolean) : [];
+}
+function hasAI() {
+  return Boolean((S.api && S.api.key && S.api.key.trim()) || SM);
+}
+function cj() {
+  return S.jobs.filter(function(j) { return j.id === S.cur; })[0] || null;
+}
+function K(n) { return SK[n] || S.x[n] || null; }
+function lib(n) {
+  n = String(n || "").trim();
+  if (K(n)) return n;
+  var l = n.toLowerCase(), a = Object.keys(SK).concat(Object.keys(S.x));
+  for (var i = 0; i < a.length; i++) if (a[i].toLowerCase() === l) return a[i];
+  return null;
+}
+function prog(n) {
+  var k = K(n); if (!k || !k.t.length) return 0;
+  var c = 0; k.t.forEach(function(_, i) { if (S.d[n + "|" + i]) c++; });
+  return c / k.t.length;
+}
+function get(p) {
+  var j = p.indexOf("j.") === 0, o = j ? cj() : S, k = p.replace(/^j\./, "").split(".");
+  if (!o) return "";
+  for (var i = 0; i < k.length - 1; i++) { o = o[k[i]]; if (!o) return ""; }
+  return o[k[k.length - 1]] == null ? "" : o[k[k.length - 1]];
+}
+function set(p, v) {
+  var j = p.indexOf("j.") === 0, o = j ? cj() : S, k = p.replace(/^j\./, "").split(".");
+  if (!o) return;
+  for (var i = 0; i < k.length - 1; i++) { if (!o[k[i]]) o[k[i]] = {}; o = o[k[i]]; }
+  o[k[k.length - 1]] = v;
+}
+function fld(p, ph, type) {
+  return "<input data-b='" + p + "' type='" + (type || "text") + "' placeholder='" + esc(ph || "") + "' value='" + esc(get(p)) + "' aria-label='" + esc(ph || p) + "'>";
+}
+function jparse(t) {
+  var s = String(t).replace(/```json\s*/gi, "").replace(/```\s*/g, "");
+  var a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b < a) throw { code: "invalid JSON response" };
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+// 4. CLAUDE API + ARTIFACT BRIDGE
+async function callClaude(prompt) {
+  var key = S.api && S.api.key ? S.api.key.trim() : "";
+  if (key) {
+    var model = (S.api && S.api.model) ? S.api.model.trim() : "claude-sonnet-4-20250514";
+    var res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: model,
+        max_tokens: 2500,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    var data = await res.json().catch(function() { return {}; });
+    if (!res.ok) {
+      var msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+      throw { code: msg };
+    }
+    var txt = (data.content || []).map(function(c) { return c.text || ""; }).join("");
+    return { text: txt };
+  }
+  if (SM) return await SM(prompt);
+  throw { code: "No API key set. Open Setup to add your Claude API key." };
+}
+
+async function ask(q) {
+  var r = await callClaude(q);
+  return jparse(r.text);
+}
+
+async function run(label, fn) {
+  BUSY = label; ERR = ""; OKMSG = ""; render();
+  try { await fn(); }
+  catch (e) { ERR = "Claude error: " + ((e && (e.code || e.message)) || "Request failed. Check your API key and network."); }
+  BUSY = ""; save(); render();
+}
+
+function ctx() {
+  var p = S.prof || {};
+  var k = order().filter(function(n) { return prog(n) > 0; })
+    .map(function(n) { return n + " " + Math.round(prog(n) * 100) + "%"; }).join(", ");
+  var sv = Object.keys(S.ds).filter(isSolved).length;
+  var langs = activeLangs().join(", ") || "not specified";
+  return "Target role: " + roleName() +
+    ". Candidate: " + (p.name || "Fresher") +
+    ", Branch/Degree: " + (p.br || "not specified") +
+    ", CGPA/Score: " + (p.cg || "not specified") +
+    ", Graduation year: " + (p.yr || "not specified") +
+    ", Preferred coding languages: " + langs +
+    ". Skills learned so far: " + (k || "none yet") +
+    ". Coding/DSA problems solved: " + sv +
+    ". Projects, certs & experience: " + (p.exp || "not provided") + ".";
+}
+
+function jobTxt(j) {
+  return "COMPANY: " + (j.co || "unknown") +
+    "\nJOB TITLE: " + (j.ti || "unknown") +
+    "\nDESCRIPTION:\n" + String(j.jd).slice(0, 6000);
+}
+
+function bn(a, l, extra) {
+  return "<button class='on' data-a='" + a + "'" + (BUSY || !hasAI() ? " disabled" : "") + " " + (extra || "") + ">" +
+    (BUSY === a ? "Working..." : l) + "</button>";
+}
+
+function noJob() {
+  return "<div class='card'>Do this first: open <b>Analyze a job</b>, add a job and paste its description.</div>";
+}
+
+// 5. DSA / CODING PROBLEM BANK
+var BR = `101|Symmetric Tree|Trees|E|0
+112|Path Sum|Trees|E|0
+199|Binary Tree Right Side View|Trees|M|0
+236|Lowest Common Ancestor of a Binary Tree|Trees|M|0
+1448|Count Good Nodes in Binary Tree|Trees|M|0
+108|Convert Sorted Array to Binary Search Tree|Trees|E|0
+146|LRU Cache|Linked list|M|0
+138|Copy List with Random Pointer|Linked list|M|0
+160|Intersection of Two Linked Lists|Linked list|E|0
+130|Surrounded Regions|Graphs|M|0
+210|Course Schedule II|Graphs|M|0
+127|Word Ladder|Graphs|H|0
+743|Network Delay Time|Graphs|M|0
+295|Find Median from Data Stream|Heap|H|0
+621|Task Scheduler|Heap|M|0
+416|Partition Equal Subset Sum|DP|M|0
+518|Coin Change II|DP|M|0
+309|Best Time to Buy and Sell Stock with Cooldown|DP|M|0
+377|Combination Sum IV|DP|M|0
+134|Gas Station|Greedy and intervals|M|0
+435|Non-overlapping Intervals|Greedy and intervals|M|0
+177|Nth Highest Salary|SQL|M|0
+182|Duplicate Emails|SQL|E|0
+183|Customers Who Never Order|SQL|E|0
+184|Department Highest Salary|SQL|M|0
+572|Subtree of Another Tree|Trees|E|0
+437|Path Sum III|Trees|M|0
+297|Serialize and Deserialize Binary Tree|Trees|H|0
+124|Binary Tree Maximum Path Sum|Trees|H|0
+261|Graph Valid Tree|Graphs|M|0
+1584|Min Cost to Connect All Points|Graphs|M|0
+787|Cheapest Flights Within K Stops|Graphs|M|0
+239|Sliding Window Maximum|Sliding window|H|0
+904|Fruit Into Baskets|Sliding window|M|0
+853|Car Fleet|Stack|M|0
+162|Find Peak Element|Binary search|M|0
+981|Time Based Key-Value Store|Binary search|M|0
+494|Target Sum|DP|M|0
+647|Palindromic Substrings|DP|M|0
+337|House Robber III|DP|M|0
+763|Partition Labels|Greedy and intervals|M|0
+525|Contiguous Array|Arrays and hashing|M|0
+974|Subarray Sums Divisible by K|Arrays and hashing|M|0
+190|Reverse Bits|Bits and math|E|0
+268|Missing Number|Bits and math|E|0
+371|Sum of Two Integers|Bits and math|M|0
+148|Sort List|Linked list|M|0
+287|Find the Duplicate Number|Arrays and hashing|M|0
+196|Delete Duplicate Emails|SQL|E|0
+197|Rising Temperature|SQL|E|0
+1|Two Sum|Arrays and hashing|E|1
+3|Longest Substring Without Repeating Characters|Sliding window|M|1
+15|3Sum|Two pointers|M|1
+20|Valid Parentheses|Stack|E|1
+21|Merge Two Sorted Lists|Linked list|E|1
+33|Search in Rotated Sorted Array|Binary search|M|1
+49|Group Anagrams|Arrays and hashing|M|1
+56|Merge Intervals|Greedy and intervals|M|1
+70|Climbing Stairs|DP|E|1
+98|Validate Binary Search Tree|Trees|M|1
+102|Binary Tree Level Order Traversal|Trees|M|1
+200|Number of Islands|Graphs|M|1
+206|Reverse Linked List|Linked list|E|1
+207|Course Schedule|Graphs|M|1
+215|Kth Largest Element in an Array|Heap|M|1
+322|Coin Change|DP|M|1
+347|Top K Frequent Elements|Arrays and hashing|M|1
+739|Daily Temperatures|Stack|M|1`.split("\n").map(function(l) {
+  var p = l.split("|");
+  return { n: +p[0], t: p[1], c: p[2], d: p[3], core: p[4] === "1" };
+});
+
+var DLB = { E: "Easy", M: "Medium", H: "Hard" };
+var IV = [1, 3, 7, 21, 45];
+
+function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function addD(n) { var d = new Date(today); d.setDate(d.getDate() + n); return d; }
+function bump(k) { var t = iso(today); S.log[t] = Math.max(0, (S.log[t] || 0) + k); }
+function streak() {
+  var n = 0, d = new Date(today);
+  if (!S.log[iso(d)]) d.setDate(d.getDate() - 1);
+  while (S.log[iso(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function isSolved(n) {
+  var x = S.ds[n];
+  return !!(x && (x.j || x.p || x.o || x.c || x.js || x.go));
+}
+function langKey(lang) {
+  return { Java: "j", Python: "p", "C++": "c", JavaScript: "js", Go: "go", Solved: "o" }[lang] || "o";
+}
+function tickP(n, l, on) {
+  var x = S.ds[n] || (S.ds[n] = {});
+  var was = isSolved(n);
+  x[l] = on ? 1 : 0;
+  if (on && !was && x.st == null) { x.st = 0; x.due = iso(addD(1)); }
+  bump(on ? 1 : -1);
+}
+function due() {
+  var t = iso(today);
+  return Object.keys(S.ds).filter(function(n) { var x = S.ds[n]; return x.due && x.due <= t; });
+}
+function nm(n) {
+  var b = BR.filter(function(p) { return p.n == n; })[0];
+  return b ? b.t : "Problem " + n;
+}
+function lc(n) { return "https://leetcode.com/problemset/?search=" + encodeURIComponent(n); }
+function dq(skip, n) {
+  var o = [], c = 0;
+  var sqlOnly = !roleObj().dsa && activeLangs().length === 0;
+  BR.forEach(function(p) {
+    if (sqlOnly && p.c !== "SQL") return;
+    if (!p.core && !isSolved(p.n)) {
+      if (c >= skip && o.length < n) o.push(p);
+      c++;
+    }
+  });
+  return o;
+}
+function coreNext() {
+  var langs = activeLangs();
+  if (!roleObj().dsa && langs.length === 0) return null;
+  var keys = langs.length ? langs.map(langKey) : ["o"];
+  return BR.filter(function(p) {
+    var x = S.ds[p.n];
+    return p.core && !keys.every(function(k) { return x && x[k]; });
+  })[0] || null;
+}
+function order() {
+  var o = [], seen = {};
+  function add(n) { if (K(n) && !seen[n]) { seen[n] = 1; o.push(n); } }
+  stages().forEach(function(st) { (st[2] || []).forEach(add); });
+  Object.keys(S.x).forEach(add);
+  return o;
+}
+function lq(skip, n) {
+  var o = [], c = 0;
+  order().forEach(function(s) {
+    var k = K(s); if (!k) return;
+    k.t.forEach(function(t, i) {
+      var id = s + "|" + i;
+      if (!S.d[id]) {
+        if (c >= skip && o.length < n) o.push({ id: id, s: s, n: t, h: k.h / k.t.length });
+        c++;
+      }
+    });
+  });
+  return o;
+}
+function prow(p) {
+  var x = S.ds[p.n] || {};
+  var langs = (p.c === "SQL") ? ["Solved"] : (activeLangs().length ? activeLangs() : ["Solved"]);
+  var boxes = langs.map(function(lg) {
+    var k = langKey(lg);
+    return "<label><input type='checkbox' data-p='" + p.n + "|" + k + "'" + (x[k] ? " checked" : "") + "> " + esc(lg) + "</label>";
+  }).join(" ");
+  return "<div class='row'><span style='flex:1'><a href='" + lc(p.n) + "' target='_blank' rel='noopener'>#" + p.n + " " + esc(p.t) + "</a> <small>" + DLB[p.d] + " · " + esc(p.c) + (x.o && langs[0] !== "Solved" ? " · solved" : "") + "</small></span>" + boxes + "</div>";
+}
+function li(a) { return (a || []).map(function(x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+
+// 6. VIEWS
+function render() {
+  var j = cj(), all = order(), tt = 0, dn = 0;
+  all.forEach(function(s) { K(s).t.forEach(function(_, i) { tt++; if (S.d[s + "|" + i]) dn++; }); });
+  var sv = Object.keys(S.ds).filter(isSolved).length;
+  var pct = tt ? Math.round(dn / tt * 100) : 0;
+
+  $("subbar").innerHTML =
+    "<span class='c p'>Role: " + esc(roleName()) + "</span>" +
+    "<span class='c " + (hasAI() ? "f" : "r") + "'>Claude AI: " + (S.api && S.api.key ? "API Connected" : (SM ? "Artifact Mode" : "Not configured")) + "</span>" +
+    (hasAI() ? "" : " <button data-a='tab' data-i='5' style='padding:2px 8px;font-size:.78rem'>Add Claude API Key</button>");
+
+  $("stats").innerHTML = [
+    [streak() + " days", "Day streak"],
+    [pct + "%", "Role topics learned"],
+    [sv, "Problems solved"],
+    [S.jobs.length, "Target jobs"]
+  ].map(function(s) { return "<div class='stat'><b>" + s[0] + "</b><span>" + s[1] + "</span></div>"; }).join("");
+
+  $("tabs").innerHTML = LIST.map(function(n, i) {
+    return "<button class='" + (i === tab ? "on" : "") + "' data-a='tab' data-i='" + i + "'>" + n + "</button>";
+  }).join("");
+
+  $("v").innerHTML =
+    (ERR ? "<div class='card bad'>" + esc(ERR) + "</div>" : "") +
+    (OKMSG ? "<div class='card ok'>" + esc(OKMSG) + "</div>" : "") +
+    [vToday, vRoad, vDsa, vCareer, vAsk, vSetup][tab](j);
+}
+
+function pbtn(n, l) {
+  return "<button class='" + (S.pace === n ? "on" : "") + "' data-a='pace' data-v='" + n + "'>" + l + "</button>";
+}
+
+function onboard() {
+  var opts = Object.keys(ROLES).map(function(k) {
+    return "<option value='" + k + "'" + (S.role === k ? " selected" : "") + ">" + esc(ROLES[k].name) + "</option>";
+  }).join("");
+  return "<div class='card ai'><h3>Welcome! Set up your placement prep</h3>" +
+    "<p><b>1. What role are you preparing for?</b></p>" +
+    "<div class='g3'><select data-b='role' aria-label='Target Role'>" + opts + "</select>" +
+    (S.role === "custom" ? fld("customRole", "Type your target role (e.g. Embedded Engineer)") : "") +
+    "</div>" +
+    "<p><b>2. Daily study pace</b></p>" +
+    "<div class='cs'>" + pbtn("Light", "Light: 2 topics + 2 problems") + pbtn("Normal", "Normal: 3 + 3") + pbtn("Heavy", "Heavy: 5 + 5") + "</div>" +
+    "<p><b>3. Optional: Connect Claude API Key</b> <small>(needed for AI study-next coach, resume scoring & mock interviews)</small></p>" +
+    "<div class='g3'><input data-b='api.key' type='password' placeholder='sk-ant-...' value='" + esc(S.api.key) + "' aria-label='Claude API Key'></div>" +
+    "<p><button class='on' data-a='obdone'>Start my plan</button> <button data-a='tab' data-i='5'>More profile settings</button></p>" +
+    "<p class='mu'>Checklists and progress work offline and save in your browser. You can change your role anytime.</p></div>";
+}
+
+function nextCard() {
+  var r = S.next;
+  var h = "<div class='card ai'><h3>What should I study next?</h3>" +
+    "<div class='mu'>Claude checks your target role (<b>" + esc(roleName()) + "</b>), completed topics, practice progress, resume, and target jobs.</div>" +
+    "<div class='cs mt'><input data-b='nextPrompt' style='flex:1;min-width:220px' placeholder='Optional focus (e.g. 2 weeks left, weak in system design, or leave blank)' value='" + esc(S.nextPrompt) + "'>" +
+    bn("nx", "Ask Claude what to study next") + "</div>";
+  if (r) {
+    h += "<p class='mt'>" + esc(r.summary) + "</p>" +
+      "<ul>" + (r.focus || []).map(function(f) {
+        return "<li><b>" + esc(f.name) + "</b> <small>" + esc(f.hours || "") + " h</small><br><small>" + esc(f.why) + "</small></li>";
+      }).join("") + "</ul>" +
+      ((r.dsa && r.dsa.length) ? "<b>Practice focus</b><ul>" + li(r.dsa) + "</ul>" : "") +
+      "<b>Actionable advice</b><ul>" + li(r.advice) + "</ul>" +
+      "<button class='on' data-a='nxadd'>Add these topics to my Roadmap</button>";
+  }
+  return h + "</div>";
+}
+
+function vToday() {
+  var nl = +S.nl || 3, nd = +S.nd || 3, t = lq(0, nl), d = dq(0, nd), dv = due(), cn = coreNext();
+  var ex = S.extra.map(function(x, i) { return { x: x, i: i }; }).filter(function(o) { return !o.x.done; });
+  var h = S.ob ? "" : onboard();
+  h += "<div class='card ai'><h3>Today — " + esc(roleName()) + "</h3><div class='mu'>Tick items as you finish. New ones appear automatically. Done today: <b>" + (S.log[iso(today)] || 0) + "</b>.</div></div>";
+  h += "<div class='card'><h3>1. Study topics</h3>" + (t.length ? t.map(function(x) {
+    return "<label class='row'><input type='checkbox' data-k='" + esc(x.id) + "'><span><b>" + esc(x.s) + "</b>: " + esc(x.n) + "</span></label>";
+  }).join("") : "<span class='mu'>You finished every topic in your current roadmap! Use 'What should I study next?' below.</span>") + "</div>";
+
+  if (roleObj().dsa || activeLangs().length || d.length) {
+    h += "<div class='card'><h3>2. Practice problems</h3><div class='mu'>Solve on LeetCode, then tick your language.</div>" +
+      (d.length ? d.map(prow).join("") : "<span class='mu'>No new problems left in bank.</span>") +
+      (cn ? "<div class='mt'><b>Core problem to reinforce</b></div>" + prow(cn) : "") + "</div>";
+  }
+
+  if (dv.length) {
+    h += "<div class='card'><h3>3. Redo due today (spaced repetition)</h3><div class='mu'>Re-solving after 1, 3, 7, 21, and 45 days locks in patterns.</div>" +
+      dv.slice(0, 5).map(function(n) {
+        return "<div class='row'><span style='flex:1'><a href='" + lc(n) + "' target='_blank' rel='noopener'>#" + n + " " + esc(nm(n)) + "</a></span><button data-a='rd' data-n='" + n + "'>I redid it</button></div>";
+      }).join("") + "</div>";
+  }
+
+  if (ex.length) {
+    h += "<div class='card'><h3>From your job analysis</h3>" + ex.map(function(o) {
+      return "<label class='row'><input type='checkbox' data-x='" + o.i + "'><span>" + esc(o.x.t) + "</span></label>";
+    }).join("") + "</div>";
+  }
+
+  h += nextCard();
+
+  h += "<div class='card'><small>Up next: " +
+    lq(nl, nl).map(function(x) { return esc(x.s) + ": " + esc(x.n); })
+      .concat(dq(nd, nd).map(function(p) { return "#" + p.n + " " + esc(p.t); })).join(" · ") +
+    "</small><div class='cs mt'><span class='mu'>Daily pace:</span>" + pbtn("Light", "Light") + pbtn("Normal", "Normal") + pbtn("Heavy", "Heavy") + "</div></div>";
+  return h;
+}
+
+function tblock(s, no, idx, first, nl) {
+  var k = K(s); if (!k) return "";
+  var pc = Math.round(prog(s) * 100);
+  return "<div class='card'><h3>" + no + ". " + esc(s) + " <small>~" + k.h + " h</small></h3>" +
+    "<div class='rb' style='margin:6px 0'><i style='width:" + pc + "%'></i></div>" +
+    k.t.map(function(t, i) {
+      var id = s + "|" + i, on = S.d[id];
+      return "<label class='row'><input type='checkbox' data-k='" + esc(id) + "'" + (on ? " checked" : "") + "><span>" + esc(t) +
+        (on ? "" : " <span class='c" + (id === first ? " p" : "") + "'>" + (id === first ? "Next · " : "") + "Day " + (Math.floor(idx[id] / nl) + 1) + "</span>") +
+        "</span></label>";
+    }).join("") +
+    "<p><button data-a='all' data-s='" + esc(s) + "'>" + (pc === 100 ? "Reset" : "I already know this") + "</button></p></div>";
+}
+
+function vRoad() {
+  var q = order(), pend = 0, idx = {}, num = {}, nl = +S.nl || 3, first = null;
+  q.forEach(function(s, n) {
+    num[s] = n + 1;
+    K(s).t.forEach(function(_, i) {
+      if (!S.d[s + "|" + i]) { if (pend === 0) first = s + "|" + i; idx[s + "|" + i] = pend; pend++; }
+    });
+  });
+
+  var sts = stages();
+  var h = "<div class='card ai'><h3>Study Roadmap — " + esc(roleName()) + "</h3>" +
+    "<p>" + q.length + " topics across " + sts.length + " stages. <b>" + pend + "</b> subtopics left (~" + Math.ceil(pend / nl) + " days at " + nl + "/day).</p>" +
+    "<div class='cs'>" +
+    (S.role === "custom" ? bn("genroad", "Ask Claude to generate roadmap for " + esc(roleName())) : "") +
+    "<button data-a='tab' data-i='5'>Switch Role</button></div></div>";
+
+  var fs = -1;
+  sts.forEach(function(st, i) { if (fs < 0 && st[2].some(function(s) { return K(s) && prog(s) < 1; })) fs = i; });
+  sts.forEach(function(st, i) {
+    var tot = 0, dn = 0;
+    st[2].forEach(function(s) { var k = K(s); if (!k) return; k.t.forEach(function(_, x) { tot++; if (S.d[s + "|" + x]) dn++; }); });
+    var key = S.role + "_st" + i, op = S.op[key] != null ? S.op[key] : (i === fs);
+    h += "<details data-o='" + key + "'" + (op ? " open" : "") + "><summary>" + esc(st[0]) + " <small>" + (tot ? Math.round(dn / tot * 100) : 0) + "% done</small></summary>" +
+      "<p class='mu'>" + esc(st[1]) + "</p>" +
+      st[2].map(function(s) { return tblock(s, num[s], idx, first, nl); }).join("") + "</details>";
+  });
+
+  var inStages = {};
+  sts.forEach(function(st) { st[2].forEach(function(s) { inStages[s] = 1; }); });
+  var ex = Object.keys(S.x).filter(function(s) { return !inStages[s]; });
+  if (ex.length) {
+    h += "<details data-o='stx' open><summary>Custom & AI-suggested topics</summary>" +
+      ex.map(function(s) { return tblock(s, num[s], idx, first, nl); }).join("") + "</details>";
+  }
+
+  h += "<div class='card mt'><h3>Add custom topic</h3><div class='g2'><input id='ns' placeholder='Topic name'><input id='nt' placeholder='Subtopics, comma-separated'><input id='nh' type='number' placeholder='Hours'></div><button data-a='addsk'>Add topic</button></div>";
+  return h + nextCard();
+}
+
+function vDsa() {
+  var sv = Object.keys(S.ds).filter(isSolved).length, topics = [];
+  BR.forEach(function(p) { if (topics.indexOf(p.c) < 0) topics.push(p.c); });
+  var langs = activeLangs().length ? activeLangs() : ["Python", "Java"];
+  if (langs.indexOf(S.dl) < 0 && ALL_LANGS.indexOf(S.dl) < 0) S.dl = langs[0];
+
+  var h = "<div class='card'><h3>Coding & SQL Practice</h3><div class='mu'>" + sv + " solved. Tap a problem to open it on LeetCode, solve it, and tick your language. Solved problems return for redo after 1, 3, 7, 21, and 45 days.</div>" +
+    "<details class='mt' style='margin-bottom:0'><summary><small>Import already-solved LeetCode problem numbers</small></summary>" +
+    "<div class='cs mt'><input id='impnums' style='flex:1' placeholder='e.g. 1, 15, 20, 53, 121, 200'><button data-a='impnums'>Mark solved</button></div></details></div>";
+
+  h += "<details data-o='coach'" + (S.op.coach != null ? (S.op.coach ? " open" : "") : (DCO ? " open" : "")) + "><summary>Stuck? Ask the DSA & SQL Coach</summary>" +
+    "<div class='g2'><select data-b='dprob' aria-label='Problem'><option value=''>Choose a problem</option>" +
+    BR.map(function(p) { return "<option value='" + p.n + "'" + (String(S.dprob) === String(p.n) ? " selected" : "") + ">#" + p.n + " " + esc(p.t) + "</option>"; }).join("") +
+    "</select>" + fld("dtxt", "Or type any problem") +
+    "<select data-b='dl' aria-label='Language'>" + ALL_LANGS.concat(["SQL"]).map(function(o) { return "<option" + (S.dl === o ? " selected" : "") + ">" + o + "</option>"; }).join("") +
+    "</select></div><textarea data-b='code' placeholder='Paste your code here (optional for hints)'>" + esc(S.code) + "</textarea><p>" +
+    ["dh|Give me a hint", "dr|Review my code", "dt|Translate code", "dx|Explain the pattern"].map(function(x) { var q = x.split("|"); return bn(q[0], q[1]); }).join(" ") + "</p>";
+  if (DCO) h += DCO.err ? "<p class='bad'>" + esc(DCO.err) + "</p>" : "<div><b>" + esc(DCO.title) + "</b><ul>" + li(DCO.points) + "</ul>" + (DCO.code ? "<pre>" + esc(DCO.code) + "</pre>" : "") + (DCO.complexity ? "<small>" + esc(DCO.complexity) + "</small>" : "") + "</div>";
+  h += "</details>";
+
+  var fs = -1;
+  topics.forEach(function(t, i) { var ps = BR.filter(function(p) { return p.c === t; }); if (fs < 0 && ps.some(function(p) { return !isSolved(p.n); })) fs = i; });
+  topics.forEach(function(t, i) {
+    var ps = BR.filter(function(p) { return p.c === t; }), n = ps.filter(function(p) { return isSolved(p.n); }).length, key = "dt" + i, op = S.op[key] != null ? S.op[key] : (i === fs);
+    h += "<details data-o='" + key + "'" + (op ? " open" : "") + "><summary>" + esc(t) + " <small>" + n + " of " + ps.length + " solved</small></summary>" +
+      ps.map(function(p) { return prow(p) + (isSolved(p.n) ? "<div style='text-align:right'><button data-a='rdo' data-n='" + p.n + "'>Redo today</button></div>" : ""); }).join("") + "</details>";
+  });
+  return h;
+}
+
+function simple(a) {
+  return "<div class='card ai'><h3>In simple words</h3><ul>" + li(a.simple) + "</ul>" +
+    ((a.ignore || []).length ? "<b>You can skip or learn on the job</b><ul>" + li(a.ignore) + "</ul>" : "") +
+    ((a.practice || []).length ? "<b>Practice for this job</b><ul>" + li(a.practice) + "</ul><p><button data-a='addp'>Add these to Today</button></p>" : "") + "</div>";
+}
+
+function vTarget(j) {
+  var h = "<div class='cs'>" + S.jobs.map(function(x) {
+    return "<button class='" + (x.id === S.cur ? "on" : "") + "' data-a='sel' data-id='" + x.id + "'>" + esc(x.co || "New job") + (x.ti ? " · " + esc(x.ti) : "") + "</button>";
+  }).join("") + "<button data-a='new'>+ New job</button></div>";
+  if (!j) return h + "<div class='card mt'><h3>Understand any job in simple words</h3><p>1. Click <b>+ New job</b>.<br>2. Paste any job description (for any role).<br>3. Claude explains what it really wants, maps skills to your roadmap, and adds daily practice tasks.</p></div>";
+  h += "<div class='card mt'><div class='g2'>" + fld("j.co", "Company") + fld("j.ti", "Job title") + "<span></span></div>" +
+    "<textarea data-b='j.jd' placeholder='Paste the job description here' style='min-height:150px'>" + esc(j.jd) + "</textarea>" +
+    "<p>" + bn("an", j.an ? "Analyze again" : "Explain this job to me") + " <button data-a='del'>Remove this job</button></p></div>";
+  if (!j.an) return h;
+  var a = j.an; h += simple(a);
+  h += "<div class='card'><h3>Is it right for a fresher?</h3><p>" + esc(a.fresherFit) + "</p><h3>Skills it needs</h3><ul>" +
+    (a.skills || []).map(function(s) {
+      var p = Math.round(prog(s.name) * 100);
+      return "<li><b>" + esc(s.name) + "</b> <span class='c " + (s.imp === "must" ? "r" : s.imp === "good" ? "p" : "") + "'>" + esc(s.imp) + "</span> <span class='c'>" + esc(s.depth) + "</span> <span class='c " + (p >= 100 ? "f" : "") + "'>you: " + p + "%</span><br><small>" + esc(s.why) + "</small></li>";
+    }).join("") + "</ul><h3>Typical interview rounds</h3><small>Typical for this role, not confirmed for this company.</small><ul>" +
+    (a.rounds || []).map(function(x) { return "<li><b>" + esc(x.name) + ":</b> " + esc(x.what) + "</li>"; }).join("") + "</ul></div>";
+  return h;
+}
+
+function vResume(j) {
+  var r = (j && j.jd) ? j.rs : S.rsg;
+  var h = "<div class='card'><h3>My resume</h3><div class='mu'>Paste your resume text or load a .txt / .md file. Targeting: <b>" + esc((j && j.ti) ? (j.co + " " + j.ti) : roleName()) + "</b>.</div>" +
+    "<textarea data-b='resume' style='min-height:190px' placeholder='Paste your resume text'>" + esc(S.resume) + "</textarea>" +
+    "<p><input type='file' id='rf' accept='.txt,.md'> " + bn("rs", (j && j.jd) ? "Score my resume for " + esc(j.ti || "this job") : "Review my resume for " + esc(roleName())) + "</p></div>";
+  if (!r) return h;
+  var bd = r.breakdown || {};
+  h += "<div class='card ai'><div class='big'>" + esc(r.score) + "<small style='font-size:1rem'>/100</small></div><p><b>" + (r.score >= 75 ? "Strong match" : r.score >= 50 ? "Needs work" : "Weak match") + "</b>. " + esc(r.verdict) + "</p>" +
+    Object.keys(bd).map(function(k) { return "<div class='row'><span style='width:95px'>" + esc(k) + "</span><div class='rb' style='flex:1;margin-top:8px'><i style='width:" + (+bd[k] || 0) + "%'></i></div><small>" + esc(bd[k]) + "</small></div>"; }).join("") + "</div>";
+  h += "<div class='card'><h3>Keywords</h3><div class='mu'>Found in your resume</div><div class='cs'>" + (r.matched || []).map(function(x) { return "<span class='c f'>" + esc(x) + "</span>"; }).join("") + "</div><div class='mu'>Missing (add only what is true for you)</div><div class='cs'>" + (r.missing || []).map(function(x) { return "<span class='c r'>" + esc(x) + "</span>"; }).join("") + "</div></div>";
+  h += "<div class='card'><h3>Strengths</h3><ul>" + (r.strengths || []).map(function(x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><h3>Fixes, most important first</h3><ul>" + (r.fixes || []).map(function(x) { return "<li><b>" + esc(x.issue) + "</b><br><small>" + esc(x.fix) + "</small></li>"; }).join("") + "</ul></div>";
+  h += "<div class='card'><h3>Suggested profile summary</h3><p>" + esc(r.summary) + "</p><h3>Bullet rewrites</h3>" + (r.bullets || []).map(function(x) { return "<div class='q'><small>Before</small><br>" + esc(x.old) + "</div><div class='a'><small>After</small><br>" + esc(x.new) + "</div>"; }).join("") + "<p class='mu'>Placeholders like [add number] need your real figures.</p></div>";
+  return h;
+}
+
+function vInterview(j) {
+  var modes = roleObj().ivModes || ["Mixed", "Technical", "HR"];
+  if (modes.indexOf(S.ivm) < 0) S.ivm = modes[0];
+  var targetLabel = (j && j.jd) ? ((j.co || "Job") + " · " + (j.ti || roleName())) : roleName();
+  var iv = j ? j.iv : S.ivGen;
+  var kit = j ? j.kit : S.kitGen;
+
+  var h = "<div class='card'><h3>Mock interview — " + esc(targetLabel) + "</h3>" +
+    "<div class='mu'>Claude asks questions tailored to " + (j && j.jd ? "this job description" : "your target role (" + esc(roleName()) + ")") + ", your skills, and your resume, then scores each answer.</div><p>" +
+    "<select data-b='ivm' aria-label='Mode'>" + modes.map(function(o) { return "<option" + (S.ivm === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select> " +
+    "<select data-b='ivn' aria-label='Questions'>" + [5, 8, 10].map(function(o) { return "<option" + (+S.ivn === o ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select> " +
+    bn("ivs", iv ? "Restart interview" : "Start interview") + " " + bn("kit", "Prepare standard answers") + "</p></div>";
+
+  if (kit) {
+    h += "<div class='card'><h3>Standard answers (edit in your own words)</h3><p><b>Tell me about yourself</b><br>" + esc(kit.intro) + "</p><p><b>Why this role</b><br>" + esc(kit.whyRole) + "</p><p><b>A strength</b><br>" + esc(kit.strength) + "</p><p><b>A weakness</b><br>" + esc(kit.weakness) + "</p><b>Questions to ask them</b><ul>" + (kit.ask || []).map(function(x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  }
+  if (!iv) return h;
+  (iv.log || []).forEach(function(x, i) {
+    h += "<div class='card'><div class='q'><small>Question " + (i + 1) + "</small><br>" + esc(x.q) + "</div><div class='a'><small>Your answer</small><br>" + esc(x.a) + "</div><p><b>" + esc(x.s) + "/10.</b> " + esc(x.good) + " <span class='bad'>" + esc(x.improve) + "</span></p><small>Stronger answer: " + esc(x.model) + "</small></div>";
+  });
+  if (iv.rep) {
+    var r = iv.rep;
+    h += "<div class='card ai'><h3>Interview report: " + esc(r.overall) + "/100</h3><p>" + esc(r.verdict) + "</p><b>Strengths</b><ul>" + li(r.strengths) + "</ul><b>Work on</b><ul>" + li(r.weaknesses) + "</ul><b>Revise these topics</b><ul>" + li(r.revise) + "</ul></div>";
+  } else if (iv.q) {
+    h += "<div class='card ai'><div class='q'><small>Question " + ((iv.log || []).length + 1) + " of " + iv.n + "</small><br>" + esc(iv.q) + "</div><textarea data-b='ans' placeholder='Type your answer, or use Speak'>" + esc(S.ans) + "</textarea><p>" + bn("ivsend", "Submit answer") + " " + (DC ? "<button data-a='mic'>Speak</button>" : "") + "</p></div>";
+  }
+  return h;
+}
+
+function vCareer(j) {
+  var T = ["Analyze a job", "Check my resume", "Mock interview"];
+  return "<div class='cs'>" + T.map(function(n, i) {
+    return "<button class='" + (S.cs === i ? "on" : "") + "' data-a='cs' data-i='" + i + "'>" + n + "</button>";
+  }).join("") + "</div><div class='mt'>" + [vTarget, vResume, vInterview][S.cs](j) + "</div>";
+}
+
+function vAsk() {
+  var h = "<div class='card ai'><h3>Ask Claude</h3><div class='mu'>Ask about any concept for <b>" + esc(roleName()) + "</b>, project ideas, or what to study next. Claude knows your profile and progress.</div>" +
+    "<textarea data-b='askq' placeholder='e.g. Explain REST vs GraphQL with a simple example, or what should I study next for a backend role?'>" + esc(S.askq) + "</textarea>" +
+    "<p>" + bn("ask", "Ask Claude") + " " + (S.chat.length ? "<button data-a='clrchat'>Clear chat</button>" : "") + "</p></div>";
+  S.chat.slice().reverse().forEach(function(c) {
+    h += "<div class='card'><div class='q'><small>You</small><br>" + esc(c.q) + "</div><div style='white-space:pre-wrap'>" + esc(c.a) + "</div></div>";
+  });
+  return h;
+}
+
+function vSetup() {
+  var roleOpts = Object.keys(ROLES).map(function(k) {
+    return "<option value='" + k + "'" + (S.role === k ? " selected" : "") + ">" + esc(ROLES[k].name) + "</option>";
+  }).join("");
+  var models = [
+    ["claude-sonnet-4-20250514", "Claude Sonnet 4 (Recommended)"],
+    ["claude-3-7-sonnet-20250219", "Claude 3.7 Sonnet"],
+    ["claude-3-5-haiku-20241022", "Claude 3.5 Haiku (Fast & low cost)"],
+    ["claude-opus-4-20250514", "Claude Opus 4"]
+  ];
+  var curModel = (S.api && S.api.model) || "claude-sonnet-4-20250514";
+
+  var h = "<div class='card ai'><h3>1. Target Role & Languages</h3>" +
+    "<div class='g3'><label class='fl'>Target Role<select data-b='role'>" + roleOpts + "</select></label>" +
+    (S.role === "custom" ? "<label class='fl'>Custom Role Name" + fld("customRole", "e.g. Embedded Systems Engineer") + "</label>" : "") +
+    "</div><p class='mu'>" + esc(roleObj().desc) + "</p>" +
+    (S.role === "custom" ? "<p>" + bn("genroad", "Ask Claude to generate a roadmap for " + esc(roleName())) + "</p>" : "") +
+    "<p><b>Coding languages for practice</b> <small>(select 0 if non-coding role)</small></p><div class='cs'>" +
+    ALL_LANGS.map(function(lg) {
+      var on = activeLangs().indexOf(lg) > -1;
+      return "<button class='" + (on ? "on" : "") + "' data-a='tglang' data-l='" + lg + "'>" + lg + "</button>";
+    }).join("") + "</div></div>";
+
+  h += "<div class='card ai'><h3>2. Claude API Settings</h3>" +
+    "<div class='mu'>Add your Anthropic API key to enable AI features directly in your browser. Your key is stored only in your browser's <code>localStorage</code> and sent only to <code>api.anthropic.com</code>.</div>" +
+    "<div class='g3'><label class='fl'>Anthropic API Key<input data-b='api.key' type='password' placeholder='sk-ant-api03-...' value='" + esc(S.api.key) + "'></label>" +
+    "<label class='fl'>Claude Model<select data-b='api.model'>" +
+    models.map(function(m) { return "<option value='" + m[0] + "'" + (curModel === m[0] ? " selected" : "") + ">" + esc(m[1]) + "</option>"; }).join("") +
+    "</select></label></div>" +
+    "<p class='cs'>" + bn("testapi", "Test API Connection") + " <button data-a='clrkey'>Clear API Key</button></p></div>";
+
+  h += "<div class='card'><h3>3. Candidate Profile</h3><div class='mu'>Used by Claude to personalize resume reviews, study-next advice, and mock interviews.</div>" +
+    "<div class='g3'><label class='fl'>Your Name" + fld("prof.name", "e.g. Ananya") + "</label>" +
+    "<label class='fl'>Degree / Branch" + fld("prof.br", "e.g. B.Tech CSE / B.Sc IT / MBA") + "</label>" +
+    "<label class='fl'>CGPA / Percentage" + fld("prof.cg", "e.g. 8.2") + "</label>" +
+    "<label class='fl'>Graduation Year" + fld("prof.yr", "e.g. 2026") + "</label></div>" +
+    "<label class='fl mt'>Projects, Internships & Certifications<textarea data-b='prof.exp' placeholder='List 2-3 key projects, internships, or certifications...'>" + esc(S.prof.exp) + "</textarea></label></div>";
+
+  h += "<div class='card'><h3>4. Backup & Reset</h3><div class='cs'>" +
+    "<button data-a='exp'>Export Progress (JSON)</button>" +
+    "<label style='display:inline-flex;align-items:center;gap:6px;cursor:pointer'><span style='border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card)'>Import Progress (JSON)</span><input type='file' id='impf' accept='.json' style='display:none'></label>" +
+    "<button data-a='reset' style='color:var(--bad)'>Reset All Progress</button></div></div>";
+  return h;
+}
+
+// 7. EVENTS
+document.addEventListener("input", function(e) {
+  var t = e.target; if (!t.dataset.b) return;
+  set(t.dataset.b, t.value); save();
+  if (t.type === "date" || t.tagName === "SELECT" || t.dataset.b === "api.key" || t.dataset.b === "customRole") render();
+});
+document.addEventListener("toggle", function(e) {
+  var t = e.target; if (t.dataset && t.dataset.o) { S.op[t.dataset.o] = t.open ? 1 : 0; save(); }
+}, true);
+document.addEventListener("change", function(e) {
+  var t = e.target, d = t.dataset;
+  if (d.k) { t.checked ? S.d[d.k] = 1 : delete S.d[d.k]; bump(t.checked ? 1 : -1); save(); render(); }
+  else if (d.p) { var q = d.p.split("|"); tickP(q[0], q[1], t.checked); save(); render(); }
+  else if (d.x != null) { S.extra[+d.x].done = t.checked; if (t.checked) bump(1); save(); render(); }
+  else if (t.id === "rf" && t.files[0]) {
+    var f = new FileReader();
+    f.onload = function() { S.resume = String(f.result).slice(0, 20000); save(); render(); };
+    f.readAsText(t.files[0]);
+  } else if (t.id === "impf" && t.files[0]) {
+    var f2 = new FileReader();
+    f2.onload = function() {
+      try {
+        var parsed = JSON.parse(String(f2.result));
+        S = Object.assign(S, parsed);
+        save(); OKMSG = "Progress imported successfully."; ERR = ""; render();
+      } catch (err) { ERR = "Invalid JSON backup file."; render(); }
+    };
+    f2.readAsText(t.files[0]);
+  } else if (d.b && t.type === "text") render();
+});
+
+document.addEventListener("click", function(e) {
+  var b = e.target.closest("button"); if (!b || !b.dataset.a) return;
+  var a = b.dataset.a, j = cj(), d = b.dataset;
+  if (a === "tab") { tab = +d.i; ERR = ""; OKMSG = ""; render(); }
+  else if (a === "cs") { S.cs = +d.i; save(); ERR = ""; OKMSG = ""; render(); }
+  else if (a === "pace") { S.pace = d.v; S.nl = S.nd = { Light: 2, Normal: 3, Heavy: 5 }[d.v]; save(); render(); }
+  else if (a === "obdone") { S.ob = 1; save(); render(); }
+  else if (a === "tglang") {
+    var lg = d.l, ix = S.langs.indexOf(lg);
+    if (ix > -1) S.langs.splice(ix, 1); else S.langs.push(lg);
+    save(); render();
+  }
+  else if (a === "clrkey") { S.api.key = ""; save(); OKMSG = "API key cleared."; render(); }
+  else if (a === "clrchat") { S.chat = []; save(); render(); }
+  else if (a === "new") {
+    var n = { id: "j" + Date.now(), co: "", ti: "", jd: "", an: null, rs: null, iv: null, kit: null };
+    S.jobs.push(n); S.cur = n.id; S.cs = 0; tab = 3; save(); render();
+  }
+  else if (a === "sel") { S.cur = d.id; save(); render(); }
+  else if (a === "del") {
+    if (confirm("Remove this job?")) {
+      S.jobs = S.jobs.filter(function(x) { return x.id !== S.cur; });
+      S.cur = S.jobs[0] ? S.jobs[0].id : null; save(); render();
+    }
+  }
+  else if (a === "all") {
+    var s = d.s, full = prog(s) === 1;
+    K(s).t.forEach(function(_, i) { full ? delete S.d[s + "|" + i] : S.d[s + "|" + i] = 1; });
+    save(); render();
+  }
+  else if (a === "impnums") {
+    var raw = ($("impnums") && $("impnums").value) || "";
+    var nums = raw.split(/[\s,;]+/).map(function(x) { return x.replace(/\D/g, ""); }).filter(Boolean);
+    if (!nums.length) { alert("Enter comma-separated LeetCode numbers, e.g. 1, 15, 20"); return; }
+    nums.forEach(function(n) { if (!S.ds[n]) S.ds[n] = { o: 1 }; else S.ds[n].o = 1; });
+    save(); OKMSG = "Marked " + nums.length + " problems as solved."; render();
+  }
+  else if (a === "rd") {
+    var x = S.ds[d.n], s2 = (x.st || 0) + 1; x.st = s2;
+    x.due = s2 >= IV.length ? "" : iso(addD(IV[s2])); bump(1); save(); render();
+  }
+  else if (a === "rdo") {
+    var y = S.ds[d.n]; y.due = iso(today); if (y.st == null) y.st = 0; save(); render();
+  }
+  else if (a === "addp" && j && j.an) {
+    (j.an.practice || []).forEach(function(t) {
+      if (!S.extra.some(function(z) { return z.t === t; })) S.extra.push({ t: t, done: false });
+    });
+    save(); tab = 0; render();
+  }
+  else if (a === "addsk") {
+    var nme = $("ns").value.trim();
+    var ts = $("nt").value.split(",").map(function(x) { return x.trim(); }).filter(Boolean);
+    if (!nme || !ts.length) { alert("Enter a topic name and at least one subtopic."); return; }
+    S.x[nme] = { h: +$("nh").value || 10, t: ts.slice(0, 8) }; save(); render();
+  }
+  else if (a === "nxadd" && S.next) {
+    (S.next.focus || []).forEach(function(f) {
+      var c = lib(f.name);
+      if (!c) {
+        c = String(f.name).slice(0, 40);
+        S.x[c] = { h: Math.min(+f.hours || 10, 60), t: (f.topics && f.topics.length ? f.topics : [c + " basics", "Hands-on practice"]).slice(0, 6).map(String) };
+      }
+    });
+    save(); OKMSG = "Added suggested topics to your Roadmap."; render();
+  }
+  else if (a === "exp") {
+    var blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob), el = document.createElement("a");
+    el.href = url; el.download = "fresher-placement-coach-backup.json"; el.click();
+    URL.revokeObjectURL(url);
+  }
+  else if (a === "reset") {
+    if (confirm("Reset all placement prep progress? (Your API key will also be cleared)")) {
+      localStorage.removeItem("fpc1"); location.reload();
+    }
+  }
+  else if (a === "testapi") doTestApi();
+  else if (a === "genroad") doGenRoad();
+  else if (a === "an") doAn(j);
+  else if (a === "rs") doRs(j);
+  else if (a === "ivs") doIvs(j);
+  else if (a === "ivsend") doSend(j);
+  else if (a === "kit") doKit(j);
+  else if (a === "nx") doNext();
+  else if (a === "dh" || a === "dr" || a === "dt" || a === "dx") doDsa(a);
+  else if (a === "ask") doAsk();
+  else if (a === "mic" && DC) { DC.start(); }
+});
+
+// 8. AI ACTIONS
+async function doTestApi() {
+  await run("testapi", async function() {
+    var r = await ask("Reply ONLY with JSON: {\"ok\":true,\"msg\":\"Claude API connected!\"}");
+    OKMSG = (r && r.msg) || "Claude API connected!";
+  });
+}
+
+async function doGenRoad() {
+  var rn = roleName();
+  if (!rn || rn === "Custom Role") { alert("Enter your custom role name first."); return; }
+  await run("genroad", async function() {
+    var r = await ask(
+      "You are a career coach designing a placement roadmap for a fresher aiming at: " + rn + ".\n" +
+      "Candidate: " + ctx() + "\n" +
+      "Existing skill library names (reuse exact names when relevant): " + Object.keys(SK).join(", ") + ".\n" +
+      "Return ONLY JSON: {\"stages\":[{\"title\":\"Stage 1: ...\",\"desc\":\"short summary\",\"skills\":[{\"name\":\"\",\"hours\":12,\"topics\":[\"subtopic 1\",\"subtopic 2\",\"subtopic 3\"]}]}]}.\n" +
+      "Create 4 to 5 stages, each with 2 to 4 skills. For any skill not in the existing library, provide hours and 3 to 6 subtopics."
+    );
+    var cs = [];
+    (r.stages || []).forEach(function(st) {
+      var skNames = [];
+      (st.skills || []).forEach(function(s) {
+        var c = lib(s.name);
+        if (!c) {
+          c = String(s.name).slice(0, 40);
+          S.x[c] = { h: Math.min(+s.hours || 12, 60), t: (s.topics && s.topics.length ? s.topics : [c + " basics", "Hands-on practice"]).slice(0, 6).map(String) };
+        }
+        skNames.push(c);
+      });
+      if (skNames.length) cs.push([String(st.title || "Stage"), String(st.desc || ""), skNames]);
+    });
+    if (cs.length) { S.customStages = cs; OKMSG = "Generated custom roadmap for " + rn + "!"; tab = 1; }
+  });
+}
+
+async function doNext() {
+  await run("nx", async function() {
+    var tg = S.jobs.map(function(j) { return (j.co || "") + " " + (j.ti || ""); }).join("; ") || "none yet";
+    var extra = (S.nextPrompt || "").trim();
+    S.next = await ask(
+      "You are a placement learning coach for a fresher aiming at the role: " + roleName() + ".\n" +
+      "Candidate: " + ctx() + "\n" +
+      "Target jobs: " + tg + "\n" +
+      (extra ? "Student's specific request: " + extra + "\n" : "") +
+      "Resume excerpt: " + (S.resume.slice(0, 1500) || "not provided") + "\n" +
+      "Skill library names (use exact names when they match): " + Object.keys(SK).concat(Object.keys(S.x)).join(", ") + ".\n" +
+      "Suggest what all to study and practice next, prioritized. Return ONLY JSON: " +
+      "{\"summary\":\"2 sentences\",\"focus\":[{\"name\":\"\",\"why\":\"\",\"hours\":10,\"topics\":[\"\",\"\"]}],\"dsa\":[\"specific coding/SQL/domain practice tasks\"],\"advice\":[\"\"]}.\n" +
+      "Give 4 to 6 focus items. For any focus item NOT in the library give hours and 3 to 6 subtopics. Do not repeat already-completed topics."
+    );
+  });
+}
+
+async function doDsa(m) {
+  var b = BR.filter(function(p) { return String(p.n) === String(S.dprob); })[0];
+  var pr = b ? ("LeetCode " + b.n + " " + b.t + " (" + b.c + ")") : (S.dtxt || "");
+  if (!pr) { alert("Choose a problem or type its name."); return; }
+  var langs = activeLangs();
+  var other = langs.length > 1 ? langs.filter(function(x) { return x !== S.dl; })[0] : (S.dl === "Java" ? "Python" : "Java");
+  var task = {
+    dh: "Give 3 progressive hints, from a gentle nudge to a strong one. Do NOT reveal the full solution. End with the name of the pattern.",
+    dr: "Review the student's code: bugs and failing edge cases, time and space complexity, and style. Show a corrected snippet only if there is a bug.",
+    dt: "Translate the code into idiomatic " + other + " and mention key library differences.",
+    dx: "Explain the pattern behind this problem: when to use it, a short template in " + S.dl + ", and 3 similar problems."
+  }[m];
+  await run(m, async function() {
+    DCO = await ask(
+      "You are a coding & SQL tutor for a fresher. Problem: " + pr + ". Student language: " + S.dl + ". Student code:\n" +
+      (S.code.slice(0, 6000) || "(none yet)") + "\n\nTask: " + task +
+      "\nReturn ONLY JSON: {\"title\":\"short heading\",\"points\":[\"short plain points\"],\"code\":\"code if relevant, else empty\",\"complexity\":\"time and space if relevant\"}"
+    );
+  });
+  if (ERR) DCO = { err: ERR };
+}
+
+async function doAsk() {
+  var q = String(S.askq).trim();
+  if (q.length < 3) { alert("Type a question first."); return; }
+  await run("ask", async function() {
+    var hist = S.chat.slice(-3).map(function(c) { return "Student: " + c.q + "\nTutor: " + c.a.slice(0, 400); }).join("\n");
+    var r = await ask(
+      "You are a patient placement tutor for a fresher preparing for " + roleName() + ". Student profile: " + ctx() +
+      "\nEarlier:\n" + (hist || "(none)") + "\nQuestion: " + q +
+      "\nExplain clearly with a small practical example. Max 250 words. Return ONLY JSON: {\"a\":\"your answer as plain text; code allowed\"}"
+    );
+    S.chat.push({ q: q, a: String(r.a) });
+    if (S.chat.length > 12) S.chat.shift();
+    S.askq = "";
+  });
+}
+
+async function doAn(j) {
+  if (String(j.jd).trim().length < 40) { alert("Paste a longer job description first."); return; }
+  await run("an", async function() {
+    var r = await ask(
+      "You are an expert campus-placement coach. Analyze this job for a fresher and explain it in very simple words. Today is " + today.toDateString() + ". Candidate: " + ctx() +
+      "\nSkill library names (use exact names whenever a skill matches): " + Object.keys(SK).concat(Object.keys(S.x)).join(", ") + ".\n" +
+      "Return ONLY JSON: {\"summary\":\"2 sentences\",\"fresherFit\":\"is it suitable for a fresher and why\",\"readiness\":0,\"simple\":[\"4 to 6 plain-language lines on what this job really wants\"],\"ignore\":[\"requirements a fresher can skip or learn on the job\"],\"practice\":[\"5 concrete daily practice tasks\"],\"skills\":[{\"name\":\"\",\"imp\":\"must|good|bonus\",\"depth\":\"awareness|working|strong\",\"why\":\"short\",\"hours\":10,\"topics\":[\"\",\"\"]}],\"rounds\":[{\"name\":\"\",\"what\":\"\"}],\"tips\":[\"\"]}\n" +
+      "Rules: give 6 to 12 skills. For a skill NOT in the library also give hours and 3 to 6 topics. Do not invent facts about the company.\n\n" + jobTxt(j)
+    );
+    (r.skills || []).forEach(function(s) {
+      var c = lib(s.name);
+      if (!c) {
+        c = String(s.name).slice(0, 40);
+        S.x[c] = { h: Math.min(+s.hours || 10, 60), t: (s.topics && s.topics.length ? s.topics : [c + " basics", "Hands-on practice"]).slice(0, 6).map(String) };
+      }
+      s.name = c;
+    });
+    j.an = r;
+  });
+}
+
+async function doRs(j) {
+  if (S.resume.trim().length < 80) { alert("Paste your resume text first."); return; }
+  var jb = (j && j.jd) ? jobTxt(j) : ("No specific job pasted. Evaluate this resume for an entry-level / fresher " + roleName() + " role.");
+  await run("rs", async function() {
+    var r = await ask(
+      "You are a strict resume reviewer for a fresher. Score the resume for THIS target. Candidate: " + ctx() + "\n" +
+      "Return ONLY JSON: {\"score\":0,\"verdict\":\"one sentence\",\"breakdown\":{\"job match\":0,\"keywords\":0,\"impact\":0,\"structure\":0,\"projects\":0},\"matched\":[\"keywords found\"],\"missing\":[\"important keywords not in resume\"],\"strengths\":[\"\"],\"fixes\":[{\"issue\":\"\",\"fix\":\"\"}],\"summary\":\"2 to 3 line profile summary using only facts in the resume\",\"bullets\":[{\"old\":\"\",\"new\":\"\"}]}\n" +
+      "Rules: never invent experience, employers, numbers or skills; if a metric is missing write [add number]; give 4 to 6 fixes and 3 to 5 bullet rewrites; be honest.\n\n" +
+      jb + "\n\nRESUME:\n" + S.resume.slice(0, 8000)
+    );
+    if (j && j.jd) j.rs = r; else S.rsg = r;
+  });
+}
+
+function ivHead(j) {
+  var tgt = (j && j.jd) ? jobTxt(j) : ("TARGET ROLE: " + roleName() + "\n(No specific company JD; ask standard fresher interview questions for this role.)");
+  return "You are a friendly but rigorous interviewer for a fresher role (" + roleName() + "). Interview mode: " + S.ivm + ".\nCandidate: " + ctx() +
+    "\nResume excerpt: " + (S.resume.slice(0, 2500) || "not provided") + "\n" + tgt + "\n";
+}
+
+async function doIvs(j) {
+  await run("ivs", async function() {
+    var r = await ask(ivHead(j) + "Ask question 1 of " + S.ivn + ". It should suit a fresher. Return ONLY JSON: {\"q\":\"the question\"}");
+    var ivObj = { mode: S.ivm, n: +S.ivn, log: [], q: r.q, rep: null };
+    if (j) j.iv = ivObj; else S.ivGen = ivObj;
+    S.ans = "";
+  });
+}
+
+async function doSend(j) {
+  var iv = j ? j.iv : S.ivGen;
+  var a = String(S.ans).trim();
+  if (a.length < 3) { alert("Type your answer first."); return; }
+  await run("ivsend", async function() {
+    var tr = iv.log.map(function(x, i) { return "Q" + (i + 1) + ": " + x.q + "\nAnswer: " + x.a; }).join("\n");
+    var last = iv.log.length + 1 >= iv.n;
+    var r = await ask(
+      ivHead(j) + "Transcript so far:\n" + (tr || "(none)") +
+      "\nCurrent question (" + (iv.log.length + 1) + " of " + iv.n + "): " + iv.q +
+      "\nCandidate answer: " + a +
+      "\nReturn ONLY JSON: {\"score\":0,\"good\":\"what was good\",\"improve\":\"what to improve\",\"model\":\"a short stronger answer in first person\",\"next\":" + (last ? "\"\"" : "\"the next question, different topic\"") + "}"
+    );
+    iv.log.push({ q: iv.q, a: a, s: Math.max(0, Math.min(10, +r.score || 0)), good: r.good, improve: r.improve, model: r.model });
+    S.ans = "";
+    if (last || !r.next) {
+      iv.q = null;
+      var tr2 = iv.log.map(function(x, i) { return "Q" + (i + 1) + ": " + x.q + "\nAnswer: " + x.a + "\nScore: " + x.s; }).join("\n");
+      iv.rep = await ask(ivHead(j) + "Full interview:\n" + tr2 + "\nReturn ONLY JSON: {\"overall\":0,\"verdict\":\"2 sentences\",\"strengths\":[\"\"],\"weaknesses\":[\"\"],\"revise\":[\"topics to revise\"]}");
+    } else iv.q = r.next;
+  });
+}
+
+async function doKit(j) {
+  await run("kit", async function() {
+    var k = await ask(ivHead(j) + "Write first-person standard answers for this candidate using ONLY facts from their profile and resume; do not invent experience. Return ONLY JSON: {\"intro\":\"tell me about yourself, 5 sentences\",\"whyRole\":\"why this role\",\"strength\":\"one strength with an example from the profile\",\"weakness\":\"an honest weakness and how they are fixing it\",\"ask\":[\"4 good questions to ask the interviewer\"]}");
+    if (j) j.kit = k; else S.kitGen = k;
+  });
+}
+
+// 9. OPTIONAL CLAUDE ARTIFACT BRIDGE + BROWSER SPEECH RECOGNITION
+if (window.claude && claude.use) {
+  claude.use("sample").then(function(x) { SM = x; render(); }).catch(function() {});
+  claude.use("dictation").then(function(d) {
+    if (!d) return;
+    DC = d;
+    d.onFinal(function(r) { S.ans = (S.ans ? S.ans + " " : "") + r.text; save(); render(); });
+    render();
+  }).catch(function() {});
+} else if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  DC = {
+    start: function() {
+      var rec = new SR();
+      rec.lang = "en-US";
+      rec.onresult = function(ev) {
+        var txt = ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        if (txt) { S.ans = (S.ans ? S.ans + " " : "") + txt; save(); render(); }
+      };
+      rec.start();
+    }
+  };
+}
+
+render();
+</script>
+</body>
+</html>
